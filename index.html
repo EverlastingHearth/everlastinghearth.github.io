@@ -58,20 +58,21 @@ main {
 
 .menus {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 30px;
-    align-items: start;
+    align-items: stretch;
     margin: 30px auto;
 }
 
 .menu {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
     width: 100%;
     padding: 18px;
     background: #111e35;
     border: 2px solid;
     border-radius: 10px;
-    overflow: hidden;
 }
 
 .menu h2 {
@@ -99,29 +100,31 @@ main {
     color: #d5dce5;
 }
 
-.menu a {
-    display: block;
-    text-decoration: none;
-}
-
-.menu img {
+.menu-preview {
     display: block;
     width: 100%;
-    max-width: 100%;
-    height: auto;
-    margin: 0 auto;
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+}
+
+.menu-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
     border-radius: 4px;
     transition: filter 0.2s;
 }
 
-.menu img:hover {
+.menu-preview img:hover {
     filter: brightness(1.1);
 }
 
 .button {
     display: block;
     padding: 14px;
-    margin-top: 18px;
+    margin-top: auto;
     border: 1px solid #b99a58;
     border-radius: 5px;
     color: #e4c481;
@@ -132,6 +135,10 @@ main {
 
 .button:hover {
     background: #263c5c;
+}
+
+.menu-preview {
+    margin-bottom: 18px;
 }
 
 .future {
@@ -218,7 +225,8 @@ footer {
 
             <p>Humble Fare &amp; Hearty Refreshments</p>
 
-            <a href="Everlasting%20Hearth%20-%20Copper%20Grade%20Menu.png"
+            <a class="menu-preview"
+               href="Everlasting%20Hearth%20-%20Copper%20Grade%20Menu.png"
                target="_blank" rel="noopener">
 
                 <img src="Everlasting%20Hearth%20-%20Copper%20Grade%20Menu.png"
@@ -242,7 +250,8 @@ footer {
 
             <p>Fine Hearth Fare &amp; Refined Refreshments</p>
 
-            <a href="Everlasting%20Hearth%20-%20Silver%20Grade%20Menu.png"
+            <a class="menu-preview"
+               href="Everlasting%20Hearth%20-%20Silver%20Grade%20Menu.png"
                target="_blank" rel="noopener">
 
                 <img src="Everlasting%20Hearth%20-%20Silver%20Grade%20Menu.png"
