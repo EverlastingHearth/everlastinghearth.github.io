@@ -2,166 +2,296 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Everlasting Hearth</title>
 
 <style>
-* { box-sizing: border-box; }
+
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
-    background: radial-gradient(ellipse at top, #203d68, #080f20 75%);
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #203d68, #080f20 80%);
     color: #f0e3ca;
     font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.6;
     text-align: center;
-    min-height: 100vh;
 }
 
 header {
-    padding: 45px 20px 30px;
+    padding: 40px 20px 30px;
     border-bottom: 2px solid #b99a58;
 }
 
 h1 {
     color: #e4c481;
-    font-size: clamp(30px, 5vw, 52px);
-    letter-spacing: 3px;
+    font-size: clamp(28px, 4vw, 48px);
+    letter-spacing: 2px;
     margin: 10px 0;
 }
 
-h2 { color: #e4c481; }
+h2 {
+    color: #e4c481;
+    font-size: 28px;
+}
 
 .subtitle {
     color: #d6bc85;
-    font-size: 19px;
+    font-size: 20px;
     font-style: italic;
 }
 
+header p {
+    margin: 6px 0;
+}
+
 main {
-    max-width: 1100px;
-    margin: auto;
-    padding: 25px 20px;
+    width: 95%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
 }
 
 .menus {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-    gap: 25px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+    margin: 30px auto;
 }
 
 .menu {
-    background: #111e35;
+    min-width: 0;
+    width: 100%;
     padding: 18px;
+    background: #111e35;
     border: 2px solid;
-    border-radius: 8px;
+    border-radius: 10px;
+    overflow: hidden;
 }
 
-.copper { border-color: #b87333; }
-.silver { border-color: #c0c0c0; }
+.menu h2 {
+    margin: 5px 0;
+}
 
-.copper h2 { color: #cf9866; }
-.silver h2 { color: #d5dce5; }
+.menu p {
+    font-size: 16px;
+    margin: 5px 0 20px;
+}
+
+.copper {
+    border-color: #b87333;
+}
+
+.silver {
+    border-color: #c0c0c0;
+}
+
+.copper h2 {
+    color: #cf9866;
+}
+
+.silver h2 {
+    color: #d5dce5;
+}
+
+.menu a {
+    display: block;
+    text-decoration: none;
+}
 
 .menu img {
+    display: block;
     width: 100%;
+    max-width: 100%;
     height: auto;
+    margin: 0 auto;
     border-radius: 4px;
     transition: filter 0.2s;
 }
 
-.menu img:hover { filter: brightness(1.12); }
-
-a { color: inherit; }
+.menu img:hover {
+    filter: brightness(1.1);
+}
 
 .button {
     display: block;
-    padding: 12px;
-    margin-top: 15px;
+    padding: 14px;
+    margin-top: 18px;
     border: 1px solid #b99a58;
-    border-radius: 4px;
+    border-radius: 5px;
     color: #e4c481;
+    font-size: 18px;
     text-decoration: none;
+    transition: background 0.2s;
 }
 
-.button:hover { background: #263c5c; }
+.button:hover {
+    background: #263c5c;
+}
+
+.future {
+    margin: 40px auto;
+    padding: 25px;
+    border-top: 1px solid #78643e;
+}
 
 footer {
     border-top: 2px solid #b99a58;
     padding: 30px 20px;
-    margin-top: 35px;
     color: #d6bc85;
     line-height: 1.8;
 }
+
+.passcode {
+    color: #e4c481;
+    font-size: 26px;
+    letter-spacing: 3px;
+}
+
+@media (max-width: 700px) {
+
+    .menus {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    main {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .menu {
+        padding: 12px;
+    }
+
+    header {
+        padding: 25px 15px;
+    }
+
+    body {
+        font-size: 16px;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
-    <div style="font-size:60px;">&#128009;</div>
+
+    <div style="font-size: 60px;">&#128009;</div>
+
     <h1>THE EVERLASTING HEARTH</h1>
-    <p class="subtitle">Warmth &middot; Fellowship &middot; Sanctuary</p>
+
+    <p class="subtitle">
+        Warmth &middot; Fellowship &middot; Sanctuary
+    </p>
+
     <p>Draconic Measures &amp; Dragon's Rest Inn</p>
+
     <p>Your Hostess, Zarynthia Velissarion</p>
+
 </header>
 
 <main>
 
     <h2>Welcome, Dear Traveller!</h2>
 
-    <p>Come rest beside our fire, enjoy a hearty meal
-    and experience true Draconic hospitality.</p>
+    <p>
+        Come rest beside our fire, enjoy a hearty meal
+        and experience true Draconic hospitality.
+    </p>
 
     <h2>Our Menus</h2>
 
     <div class="menus">
 
-        <section class="Everlasting Hearth - Copper Grade Menu.png">
+        <section class="menu copper">
+
             <h2>Copper Grade</h2>
+
             <p>Humble Fare &amp; Hearty Refreshments</p>
 
-            <a href="Everlasting Hearth - Copper Grade Menu.png" target="_blank" rel="noopener">
-                <img src="Everlasting Hearth - Copper Grade Menu.png"
-                     alt="Everlasting Hearth - Copper Grade Menu.png">
+            <a href="Everlasting%20Hearth%20-%20Copper%20Grade%20Menu.png"
+               target="_blank" rel="noopener">
+
+                <img src="Everlasting%20Hearth%20-%20Copper%20Grade%20Menu.png"
+                     alt="Copper Grade Menu">
+
             </a>
 
-            <a class="button" href="Everlasting Hearth - Copper Grade Menu.png"
-               target="_blank" rel="noopener">View Full Copper Menu</a>
+            <a class="button"
+               href="Everlasting%20Hearth%20-%20Copper%20Grade%20Menu.png"
+               target="_blank" rel="noopener">
+
+                View Full Copper Menu
+
+            </a>
+
         </section>
 
-        <section class="Everlasting Hearth - Silver Grade Menu.png">
-            <h2>Silver Grade</h2>
-            <p>Fine Hearth Fare &amp; Refreshments</p>
+        <section class="menu silver">
 
-            <a href="Everlasting Hearth - Silver Grade Menu.png" target="_blank" rel="noopener">
-                <img src="Everlasting Hearth - Silver Grade Menu.png"
-                     alt="Everlasting Hearth - Silver Grade Menu.png">
+            <h2>Silver Grade</h2>
+
+            <p>Fine Hearth Fare &amp; Refined Refreshments</p>
+
+            <a href="Everlasting%20Hearth%20-%20Silver%20Grade%20Menu.png"
+               target="_blank" rel="noopener">
+
+                <img src="Everlasting%20Hearth%20-%20Silver%20Grade%20Menu.png"
+                     alt="Silver Grade Menu">
+
             </a>
 
-            <a class="button" href="Everlasting Hearth - Silver Grade Menu.png"
-               target="_blank" rel="noopener">View Full Silver Menu</a>
+            <a class="button"
+               href="Everlasting%20Hearth%20-%20Silver%20Grade%20Menu.png"
+               target="_blank" rel="noopener">
+
+                View Full Silver Menu
+
+            </a>
+
         </section>
 
     </div>
 
-    <h2>More to Come</h2>
+    <section class="future">
 
-    <p>Gold Grade &middot; House Specialities
-    &middot; Signature Cocktails</p>
+        <h2>More to Come</h2>
 
-    <p>Dragon's Rest Accommodation</p>
+        <p>
+            Gold Grade &middot; House Specialities
+            &middot; Signature Cocktails
+        </p>
+
+        <p>Dragon's Rest Accommodation</p>
+
+    </section>
 
 </main>
 
 <footer>
-    <p><i>"No empty stomachs.<br>
-    No sleeping in the snow.<br>
-    Not while the Hearth burns."</i></p>
 
-    <h2>HEARTH-43365</h2>
+    <p><i>
+        No empty stomachs.<br>
+        No sleeping in the snow.<br>
+        Not while the Hearth burns.
+    </i></p>
 
-    <p>City of Heroes Homecoming<br>
-    The Everlasting Hearth</p>
+    <h2 class="passcode">HEARTH-43365</h2>
+
+    <p>
+        City of Heroes Homecoming<br>
+        The Everlasting Hearth
+    </p>
+
 </footer>
 
 </body>
