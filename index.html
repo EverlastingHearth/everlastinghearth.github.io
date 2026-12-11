@@ -3,305 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
 <title>The Everlasting Hearth</title>
-
 <style>
-
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: radial-gradient(ellipse at top, #203d68, #080f20 80%);
-    color: #f0e3ca;
-    font-family: Georgia, serif;
-    font-size: 18px;
-    line-height: 1.6;
-    text-align: center;
-}
-
-header {
-    padding: 40px 20px 30px;
-    border-bottom: 2px solid #b99a58;
-}
-
-h1 {
-    color: #e4c481;
-    font-size: clamp(28px, 4vw, 48px);
-    letter-spacing: 2px;
-    margin: 10px 0;
-}
-
-h2 {
-    color: #e4c481;
-    font-size: 28px;
-}
-
-.subtitle {
-    color: #d6bc85;
-    font-size: 20px;
-    font-style: italic;
-}
-
-header p {
-    margin: 6px 0;
-}
-
-main {
-    width: 95%;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-.menus {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px;
-    align-items: stretch;
-    margin: 30px auto;
-}
-
-.menu {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    width: 100%;
-    padding: 18px;
-    background: #111e35;
-    border: 2px solid;
-    border-radius: 10px;
-}
-
-.menu h2 {
-    margin: 5px 0;
-}
-
-.menu p {
-    font-size: 16px;
-    margin: 5px 0 20px;
-}
-
-.copper {
-    border-color: #b87333;
-}
-
-.silver {
-    border-color: #c0c0c0;
-}
-
-.copper h2 {
-    color: #cf9866;
-}
-
-.silver h2 {
-    color: #d5dce5;
-}
-
-.menu-preview {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    min-height: 0;
-}
-
-.menu-preview img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    border-radius: 4px;
-    transition: filter 0.2s;
-}
-
-.menu-preview img:hover {
-    filter: brightness(1.1);
-}
-
-.button {
-    display: block;
-    padding: 14px;
-    margin-top: auto;
-    border: 1px solid #b99a58;
-    border-radius: 5px;
-    color: #e4c481;
-    font-size: 18px;
-    text-decoration: none;
-    transition: background 0.2s;
-}
-
-.button:hover {
-    background: #263c5c;
-}
-
-.menu-preview {
-    margin-bottom: 18px;
-}
-
-.future {
-    margin: 40px auto;
-    padding: 25px;
-    border-top: 1px solid #78643e;
-}
-
-footer {
-    border-top: 2px solid #b99a58;
-    padding: 30px 20px;
-    color: #d6bc85;
-    line-height: 1.8;
-}
-
-.passcode {
-    color: #e4c481;
-    font-size: 26px;
-    letter-spacing: 3px;
-}
-
-@media (max-width: 700px) {
-
-    .menus {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 25px;
-    }
-
-    main {
-        width: 100%;
-        padding: 15px;
-    }
-
-    .menu {
-        padding: 12px;
-    }
-
-    header {
-        padding: 25px 15px;
-    }
-
-    body {
-        font-size: 16px;
-    }
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; min-height:100vh; background:radial-gradient(ellipse at top,#203d68,#080f20 80%); color:#f0e3ca; font:18px/1.6 Georgia,serif; text-align:center; }
+header { padding:40px 20px 30px; border-bottom:2px solid #b99a58; }
+h1 { color:#e4c481; font-size:clamp(28px,4vw,48px); letter-spacing:2px; margin:10px 0; }
+h2 { color:#e4c481; font-size:28px; }
+.subtitle { color:#d6bc85; font-size:20px; font-style:italic; }
+header p { margin:6px 0; }
+main { width:95%; max-width:1400px; margin:0 auto; padding:20px; }
+nav { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:24px 0 6px; }
+nav a,.button { display:block; padding:12px 18px; border:1px solid #b99a58; border-radius:5px; color:#e4c481; text-decoration:none; }
+nav a:hover,.button:hover { background:#263c5c; }
+a:focus-visible { outline:3px solid #f0d698; outline-offset:4px; }
+.menus,.specials-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px; align-items:stretch; margin:30px auto; }
+.menu,.special { display:flex; flex-direction:column; min-width:0; width:100%; padding:18px; background:#111e35; border:2px solid; border-radius:10px; }
+.menu h2,.special h3 { margin:5px 0; }
+.menu p,.special p { font-size:16px; margin:5px 0 20px; }
+.copper { border-color:#b87333; } .silver { border-color:#c0c0c0; }
+.copper h2 { color:#cf9866; } .silver h2 { color:#d5dce5; }
+.menu-preview,.special-preview { display:block; width:100%; min-width:0; margin-bottom:18px; }
+.menu-preview { aspect-ratio:4/5; }
+.special-preview { aspect-ratio:4/5; }
+.menu-preview img,.special-preview img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; border-radius:4px; transition:filter .2s; }
+.menu-preview img:hover,.special-preview img:hover { filter:brightness(1.1); }
+.button { margin-top:auto; }
+.specials { margin:50px auto 0; border-top:1px solid #b99a58; padding-top:28px; scroll-margin-top:16px; }
+.specials .intro { max-width:760px; margin:0 auto; }
+.special { border-color:#b99a58; }
+.special h3 { color:#e4c481; font-size:25px; }
+.special .dedication { color:#d6bc85; font-style:italic; }
+.other-specials { padding:24px; border:1px solid #78643e; border-radius:8px; background:#111e35; }
+.other-specials h3 { color:#e4c481; margin:0 0 12px; }
+.other-specials p { margin:6px 0; }
+.future { margin:40px auto; padding:25px; border-top:1px solid #78643e; }
+footer { border-top:2px solid #b99a58; padding:30px 20px; color:#d6bc85; line-height:1.8; }
+.passcode { color:#e4c481; font-size:26px; letter-spacing:3px; }
+@media(min-width:701px) { .specials-grid > .special:last-child:nth-child(odd) { grid-column:1 / -1; width:calc((100% - 30px) / 2); justify-self:center; } }
+@media(max-width:700px) { .menus,.specials-grid { grid-template-columns:minmax(0,1fr); gap:25px; } main { width:100%; padding:15px; } .menu,.special { padding:12px; } header { padding:25px 15px; } body { font-size:16px; } }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none!important; } }
 </style>
 </head>
-
 <body>
-
-<header>
-
-    <div style="font-size: 60px;">&#128009;</div>
-
-    <h1>THE EVERLASTING HEARTH</h1>
-
-    <p class="subtitle">
-        Warmth &middot; Fellowship &middot; Sanctuary
-    </p>
-
-    <p>Draconic Measures &amp; Dragon's Rest Inn</p>
-
-    <p>Your Hostess, Zarynthia Velissarion</p>
-
+<header id="top">
+<div style="font-size:60px;" aria-hidden="true">&#128009;</div>
+<h1>THE EVERLASTING HEARTH</h1>
+<p class="subtitle">Warmth &middot; Fellowship &middot; Sanctuary</p>
+<p>Draconic Measures &amp; Dragon's Rest Inn</p>
+<p>Your Hostess, Zarynthia Velissarion</p>
+<nav aria-label="Explore the Hearth"><a href="#menus">Copper &amp; Silver Menus</a><a href="#house-specials">House Specialities</a></nav>
 </header>
-
 <main>
-
-    <h2>Welcome, Dear Traveller!</h2>
-
-    <p>
-        Come rest beside our fire, enjoy a hearty meal
-        and experience true Draconic hospitality.
-    </p>
-
-    <h2>Our Menus</h2>
-
-    <div class="menus">
-
-        <section class="menu copper">
-
-            <h2>Copper Grade</h2>
-
-            <p>Humble Fare &amp; Hearty Refreshments</p>
-
-            <a class="menu-preview"
-               href="Everlasting%20Hearth%20-%20Copper%20Grade%20Menu.png"
-               target="_blank" rel="noopener">
-
-                <img src="Everlasting%20Hearth%20-%20Copper%20Grade%20Menu.png"
-                     alt="Copper Grade Menu">
-
-            </a>
-
-            <a class="button"
-               href="Everlasting%20Hearth%20-%20Copper%20Grade%20Menu.png"
-               target="_blank" rel="noopener">
-
-                View Full Copper Menu
-
-            </a>
-
-        </section>
-
-        <section class="menu silver">
-
-            <h2>Silver Grade</h2>
-
-            <p>Fine Hearth Fare &amp; Refined Refreshments</p>
-
-            <a class="menu-preview"
-               href="Everlasting%20Hearth%20-%20Silver%20Grade%20Menu.png"
-               target="_blank" rel="noopener">
-
-                <img src="Everlasting%20Hearth%20-%20Silver%20Grade%20Menu.png"
-                     alt="Silver Grade Menu">
-
-            </a>
-
-            <a class="button"
-               href="Everlasting%20Hearth%20-%20Silver%20Grade%20Menu.png"
-               target="_blank" rel="noopener">
-
-                View Full Silver Menu
-
-            </a>
-
-        </section>
-
-    </div>
-
-    <section class="future">
-
-        <h2>More to Come</h2>
-
-        <p>
-            Gold Grade &middot; House Specialities
-            &middot; Signature Cocktails
-        </p>
-
-        <p>Dragon's Rest Accommodation</p>
-
-    </section>
-
+<h2>Welcome, Dear Traveller!</h2>
+<p>Come rest beside our fire, enjoy a hearty meal and experience true Draconic hospitality.</p>
+<h2 id="menus">Our Menus</h2>
+<div class="menus">
+<section class="menu copper">
+<h2>Copper Grade</h2><p>Humble Fare &amp; Hearty Refreshments</p>
+<a class="menu-preview" href="Everlasting%20Hearth%20-%20Copper%20Grade%20Menu.png" target="_blank" rel="noopener"><img src="Everlasting%20Hearth%20-%20Copper%20Grade%20Menu.png" alt="Copper Grade Menu"></a>
+<a class="button" href="Everlasting%20Hearth%20-%20Copper%20Grade%20Menu.png" target="_blank" rel="noopener">View Full Copper Menu</a>
+</section>
+<section class="menu silver">
+<h2>Silver Grade</h2><p>Fine Hearth Fare &amp; Refined Refreshments</p>
+<a class="menu-preview" href="Everlasting%20Hearth%20-%20Silver%20Grade%20Menu.png" target="_blank" rel="noopener"><img src="Everlasting%20Hearth%20-%20Silver%20Grade%20Menu.png" alt="Silver Grade Menu"></a>
+<a class="button" href="Everlasting%20Hearth%20-%20Silver%20Grade%20Menu.png" target="_blank" rel="noopener">View Full Silver Menu</a>
+</section>
+</div>
+<section class="specials" id="house-specials" aria-labelledby="specials-heading">
+<h2 id="specials-heading">House Specialities</h2>
+<p class="subtitle">Signature Cocktails &amp; Cherished Favourites</p>
+<p class="intro">A collection inspired by dear friends of the Hearth. Discover their stories and signature creations, each served with our warmest hospitality.</p>
+<p>Scroll to explore the collection. Select any poster to view it in full size.</p>
+<div class="specials-grid">
+<article class="special">
+<h3>Tropics in the Snow</h3><p class="dedication">Dedicated to Dacy</p>
+<a class="special-preview" href="tropics-in-the-snow.jpg" target="_blank" rel="noopener"><img src="tropics-in-the-snow.jpg" width="1122" height="1402" loading="lazy" decoding="async" alt="Tropics in the Snow signature cocktail poster, including ingredients and dedication to Dacy"></a>
+<a class="button" href="tropics-in-the-snow.jpg" target="_blank" rel="noopener">View Full Cocktail Poster</a>
+</article>
+<article class="special">
+<h3>Midnight &amp; Moonlight</h3><p class="dedication">Dedicated to Jewel &amp; Rydall</p>
+<a class="special-preview" href="midnight-and-moonlight.jpg" target="_blank" rel="noopener"><img src="midnight-and-moonlight.jpg" width="1122" height="1402" loading="lazy" decoding="async" alt="Midnight &amp; Moonlight signature cocktail poster, including ingredients and dedication to Jewel &amp; Rydall"></a>
+<a class="button" href="midnight-and-moonlight.jpg" target="_blank" rel="noopener">View Full Cocktail Poster</a>
+</article>
+<article class="special">
+<h3>Strawberry Purr</h3><p class="dedication">Dedicated to Amy Bishop</p>
+<a class="special-preview" href="strawberry-purr.jpg" target="_blank" rel="noopener"><img src="strawberry-purr.jpg" width="1122" height="1402" loading="lazy" decoding="async" alt="Strawberry Purr signature cocktail poster, including ingredients and dedication to Amy Bishop"></a>
+<a class="button" href="strawberry-purr.jpg" target="_blank" rel="noopener">View Full Cocktail Poster</a>
+</article>
+<article class="special">
+<h3>Chrome Mirage</h3><p class="dedication">Dedicated to Kendra</p>
+<a class="special-preview" href="chrome-mirage.jpg" target="_blank" rel="noopener"><img src="chrome-mirage.jpg" width="1122" height="1402" loading="lazy" decoding="async" alt="Chrome Mirage signature cocktail poster, including ingredients and dedication to Kendra"></a>
+<a class="button" href="chrome-mirage.jpg" target="_blank" rel="noopener">View Full Cocktail Poster</a>
+</article>
+<article class="special">
+<h3>Velvet Halo 65</h3><p class="dedication">Dedicated to Liora / Burden of Sin</p>
+<a class="special-preview" href="velvet-halo-65.jpg" target="_blank" rel="noopener"><img src="velvet-halo-65.jpg" width="1122" height="1402" loading="lazy" decoding="async" alt="Velvet Halo 65 signature cocktail poster, including ingredients and dedication to Liora / Burden of Sin"></a>
+<a class="button" href="velvet-halo-65.jpg" target="_blank" rel="noopener">View Full Cocktail Poster</a>
+</article>
+<article class="special">
+<h3>Velvet Prowl</h3><p class="dedication">Dedicated to Venetrix</p>
+<a class="special-preview" href="velvet-prowl.jpg" target="_blank" rel="noopener"><img src="velvet-prowl.jpg" width="1122" height="1402" loading="lazy" decoding="async" alt="Velvet Prowl signature cocktail poster, including ingredients and dedication to Venetrix"></a>
+<a class="button" href="velvet-prowl.jpg" target="_blank" rel="noopener">View Full Cocktail Poster</a>
+</article>
+<article class="special">
+<h3>Squeakeasy</h3><p class="dedication">Dedicated to Lorry</p>
+<a class="special-preview" href="squeakeasy.jpg" target="_blank" rel="noopener"><img src="squeakeasy.jpg" width="1122" height="1402" loading="lazy" decoding="async" alt="Squeakeasy signature cocktail poster, including ingredients and dedication to Lorry"></a>
+<a class="button" href="squeakeasy.jpg" target="_blank" rel="noopener">View Full Cocktail Poster</a>
+</article>
+<article class="special">
+<h3>Obsidian Spur</h3><p class="dedication">Dedicated to Obsidia Kane</p>
+<a class="special-preview" href="obsidian-spur.jpg" target="_blank" rel="noopener"><img src="obsidian-spur.jpg" width="1122" height="1402" loading="lazy" decoding="async" alt="Obsidian Spur signature cocktail poster, including ingredients and dedication to Obsidia Kane"></a>
+<a class="button" href="obsidian-spur.jpg" target="_blank" rel="noopener">View Full Cocktail Poster</a>
+</article>
+<article class="special">
+<h3>Steph's Honey Mead</h3><p class="dedication">Artisanal honey mead, lovingly prepared by Steph</p>
+<a class="special-preview" href="stephs-honey-mead.jpg" target="_blank" rel="noopener"><img src="stephs-honey-mead.jpg" width="1229" height="1536" loading="lazy" decoding="async" alt="Steph's Honey Mead house speciality poster"></a>
+<a class="button" href="stephs-honey-mead.jpg" target="_blank" rel="noopener">View Full Mead Poster</a>
+</article>
+</div>
+<div class="other-specials"><h3>Other House Favourites</h3><p><strong>Traditional Turkish &Ccedil;ay</strong> &mdash; Complimentary.</p></div>
+<nav aria-label="Return to navigation"><a href="#top">Back to the top</a></nav>
+</section>
+<section class="future"><h2>More to Come</h2><p>Gold Grade &middot; Dragon's Rest Accommodation</p></section>
 </main>
-
-<footer>
-
-    <p><i>
-        No empty stomachs.<br>
-        No sleeping in the snow.<br>
-        Not while the Hearth burns.
-    </i></p>
-
-    <h2 class="passcode">HEARTH-43365</h2>
-
-    <p>
-        City of Heroes Homecoming<br>
-        The Everlasting Hearth
-    </p>
-
-</footer>
-
+<footer><p><i>No empty stomachs.<br>No sleeping in the snow.<br>Not while the Hearth burns.</i></p><h2 class="passcode">HEARTH-43365</h2><p>City of Heroes Homecoming<br>The Everlasting Hearth</p></footer>
 </body>
 </html>
