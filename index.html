@@ -45,6 +45,9 @@ footer { border-top:2px solid #b99a58; padding:30px 20px; color:#d6bc85; line-he
 @media(min-width:701px) { .specials-grid > .special:last-child:nth-child(odd) { grid-column:1 / -1; width:calc((100% - 30px) / 2); justify-self:center; } }
 @media(max-width:700px) { .menus,.specials-grid { grid-template-columns:minmax(0,1fr); gap:25px; } main { width:100%; padding:15px; } .menu,.special { padding:12px; } header { padding:25px 15px; } body { font-size:16px; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none!important; } }
+.gold { border-color:#d4af37; }
+.gold h2 { color:#efd074; }
+@media(min-width:701px) { .menus > .gold { grid-column:1 / -1; width:calc((100% - 30px) / 2); justify-self:center; } }
 </style>
 </head>
 <body>
@@ -54,7 +57,7 @@ footer { border-top:2px solid #b99a58; padding:30px 20px; color:#d6bc85; line-he
 <p class="subtitle">Warmth &middot; Fellowship &middot; Sanctuary</p>
 <p>Draconic Measures &amp; Dragon's Rest Inn</p>
 <p>Your Hostess, Zarynthia Velissarion</p>
-<nav aria-label="Explore the Hearth"><a href="#menus">Copper &amp; Silver Menus</a><a href="#house-specials">House Specialities</a></nav>
+<nav aria-label="Explore the Hearth"><a href="#menus">Our Menus</a><a href="#house-specials">House Specialities</a></nav>
 </header>
 <main>
 <h2>Welcome, Dear Traveller!</h2>
@@ -70,6 +73,11 @@ footer { border-top:2px solid #b99a58; padding:30px 20px; color:#d6bc85; line-he
 <h2>Silver Grade</h2><p>Fine Hearth Fare &amp; Refined Refreshments</p>
 <a class="menu-preview" href="Everlasting%20Hearth%20-%20Silver%20Grade%20Menu.png" target="_blank" rel="noopener"><img src="Everlasting%20Hearth%20-%20Silver%20Grade%20Menu.png" alt="Silver Grade Menu"></a>
 <a class="button" href="Everlasting%20Hearth%20-%20Silver%20Grade%20Menu.png" target="_blank" rel="noopener">View Full Silver Menu</a>
+</section>
+<section class="menu gold">
+<h2>Gold Grade</h2><p>Exquisite Feasts &amp; Luxurious Refreshments</p>
+<a class="menu-preview" href="Everlasting%20Hearth%20-%20Gold%20Grade%20Menu.png" target="_blank" rel="noopener"><img src="Everlasting%20Hearth%20-%20Gold%20Grade%20Menu.png" width="1055" height="1491" alt="Gold Grade Menu"></a>
+<a class="button" href="Everlasting%20Hearth%20-%20Gold%20Grade%20Menu.png" target="_blank" rel="noopener">View Full Gold Menu</a>
 </section>
 </div>
 <section class="specials" id="house-specials" aria-labelledby="specials-heading">
@@ -127,7 +135,7 @@ footer { border-top:2px solid #b99a58; padding:30px 20px; color:#d6bc85; line-he
 <div class="other-specials"><h3>Other House Favourites</h3><p><strong>Traditional Turkish &Ccedil;ay</strong> &mdash; Complimentary.</p></div>
 <nav aria-label="Return to navigation"><a href="#top">Back to the top</a></nav>
 </section>
-<section class="future"><h2>More to Come</h2><p>Gold Grade &middot; Dragon's Rest Accommodation</p></section>
+<section class="future"><h2>More to Come</h2><p>Dragon's Rest Accommodation</p></section>
 </main>
 <footer><p><i>No empty stomachs.<br>No sleeping in the snow.<br>Not while the Hearth burns.</i></p><h2 class="passcode">HEARTH-43365</h2><p>City of Heroes Homecoming<br>The Everlasting Hearth</p></footer>
 </body>
